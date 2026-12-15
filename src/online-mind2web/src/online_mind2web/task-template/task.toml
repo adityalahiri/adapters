@@ -35,6 +35,9 @@ timeout_sec = 900.0
 OPENAI_API_KEY = "${OPENAI_API_KEY}"
 JUDGE_MODEL = "gpt-6-luna"
 JUDGE_SCORE_THRESHOLD = "3"
+JUDGE_MAX_COMPLETION_TOKENS = "16384"
+# The OpenAI SDK reads OPENAI_BASE_URL; an empty value would break it, so default to the public API.
+OPENAI_BASE_URL = "${OPENAI_BASE_URL:-https://api.openai.com/v1}"
 
 [agent]
 timeout_sec = 2400.0

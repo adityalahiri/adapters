@@ -33,7 +33,7 @@
           "None"
         ],
         "parity_costs": "$15",
-        "notes": "No oracle (no reference solutions; live websites). Verifier = upstream WebJudge in the task container."
+        "notes": "No oracle (no reference solutions; live websites). Verifier = upstream WebJudge in a separate verifier container (environment_mode = separate)."
       }
     ]
   }

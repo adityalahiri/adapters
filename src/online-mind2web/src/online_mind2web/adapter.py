@@ -24,6 +24,8 @@ from .run_browser_use import build_task_prompt
 
 HF_REPO_ID = "osunlp/Online-Mind2Web"
 HF_FILENAME = "Online_Mind2Web.json"
+# Pinned so upstream edits to the task list cannot shift the seed-42 parity split.
+HF_REVISION = "dad834da5ab5058193b9490371173cec7a41f53c"
 TEMPLATE_DIR = Path(__file__).parent / "task-template"
 PARITY_SEED = 42
 
@@ -45,6 +47,7 @@ def load_tasks(dataset_path: Path | None) -> list[dict]:
                 repo_id=HF_REPO_ID,
                 filename=HF_FILENAME,
                 repo_type="dataset",
+                revision=HF_REVISION,
                 token=os.environ.get("HF_TOKEN"),
             )
         )

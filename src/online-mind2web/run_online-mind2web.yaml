@@ -10,13 +10,14 @@ environment:
   # type: daytona
   force_build: true
   delete: true
-  # env:
-  #   ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
-  #   ANTHROPIC_BASE_URL: ${ANTHROPIC_BASE_URL}
-  #   DAYTONA_API_KEY: ${DAYTONA_API_KEY}
+  env:
+    OPENAI_API_KEY: ${OPENAI_API_KEY}
+    # OPENAI_BASE_URL: ${OPENAI_BASE_URL}
+    # DAYTONA_API_KEY: ${DAYTONA_API_KEY}
 agents:
-  - name: oracle
-  # - name: claude-code
-  #   model_name: anthropic/claude-haiku-4-5
+  # No oracle: the benchmark has no reference solutions (see README "Notes & Caveats").
+  # Run with PYTHONPATH=src/online-mind2web/src so the import path resolves.
+  - import_path: online_mind2web.browser_use_agent:BrowserUseAgent
+    model_name: openai/gpt-6-luna
 datasets:
   - path: datasets/online-mind2web

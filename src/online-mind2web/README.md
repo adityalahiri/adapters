@@ -164,7 +164,7 @@ Flags:
 
 Parity ran on the 100-task parity split, with 3 runs per side. Full details are in `parity_experiment.json`.
 
-Links: [original benchmark](https://github.com/OSU-NLP-Group/Online-Mind2Web) · [parity fork](https://github.com/adityalahiri/Online-Mind2Web/tree/harbor-parity) · [adapter PR](https://github.com/harbor-index/adapters/pull/47) · [parity artifacts (HF)](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/315) · dataset PR: to follow after review
+Links: [original benchmark](https://github.com/OSU-NLP-Group/Online-Mind2Web) · [parity fork](https://github.com/adityalahiri/Online-Mind2Web/tree/54d4d9b879513ec7cdfa1448144dde097d2d0d24) · [adapter PR](https://github.com/harbor-index/adapters/pull/47) · [parity artifacts (HF)](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/315) · dataset PR: to follow after review
 
 | Agent | Model | Metric | Number of Runs | Dataset Size | Original Benchmark Performance | Harbor Adapter Performance |
 |-------|-------|--------|------------------|--------------|------------------------------|----------------------------|
@@ -221,7 +221,7 @@ PYTHONPATH=src/online-mind2web/src uv run --project src/online-mind2web --extra 
 - **Live websites change.** Sites change their layout and content, and items go out of stock. Scores can drift over time and are not exactly reproducible. Run both parity sides around the same time.
 - **Bot blocking.** Some sites block automated or headless browsers. For example, CarMax returns "Access Denied". These tasks are kept, since they also fail in the original setup, and they count against the agent.
 - **Judge variance.** WebJudge uses an LLM, and GPT-6-family models don't accept `temperature=0`, so the same trajectory can occasionally get a different verdict. The judge uses the model's default reasoning effort (medium), as upstream recommends.
-- **The judge never sees the agent's final answer.** It sees only the actions and screenshots. This is upstream's behaviour. Information the agent read but never showed on screen cannot earn credit.
+- **The judge sees the final answer only as the last action.** WebJudge gets the action history and screenshots. The runner's last action is `TASK_COMPLETE -> ANSWER: <answer>`, so the answer reaches the judge as text, but the judge still checks it against the screenshots. An answer the screenshots don't support is unlikely to earn credit.
 - **Internet access.** The container needs outbound internet access for the websites and the OpenAI API.
 - **Resources.** Each task uses 2 CPUs and 8 GB of memory (a few pages, e.g. large sitemaps, exhausted 4 GB), with a 40-minute agent timeout and a 15-minute verifier timeout. The first image build downloads Chromium and fonts, about 1 GB.
 - **Cost.** With gpt-6-luna at `reasoning_effort=low`, the agent cost about $0.005–0.04 per task in our sanity runs, plus the judge's calls.

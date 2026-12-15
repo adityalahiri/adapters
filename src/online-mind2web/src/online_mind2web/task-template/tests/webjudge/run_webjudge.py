@@ -23,6 +23,8 @@ import sys
 import traceback
 from pathlib import Path
 
+from PIL import Image
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from utils import OpenaiEngine, extract_predication  # noqa: E402
@@ -57,6 +59,12 @@ def validate(result: dict, traj_dir: Path, task: dict) -> list[str]:
             errors.append(f"step {i}: bad screenshot name {shot!r}")
         elif not (traj_dir / "trajectory" / shot).is_file():
             errors.append(f"step {i}: screenshot {shot} does not exist")
+        else:
+            try:
+                with Image.open(traj_dir / "trajectory" / shot) as img:
+                    img.verify()
+            except (OSError, SyntaxError, ValueError) as exc:  # corrupt or non-image file: the agent's fault, score 0
+                errors.append(f"step {i}: screenshot {shot} is not a valid image ({type(exc).__name__})")
     names = [s.get("screenshot") for s in steps if isinstance(s, dict)]
     if names != sorted(names):
         errors.append("screenshot names do not sort in step order")

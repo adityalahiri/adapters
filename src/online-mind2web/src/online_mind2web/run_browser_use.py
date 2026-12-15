@@ -14,9 +14,9 @@ Output layout (the upstream v2 submission layout, one directory per task):
     <output_dir>/<task_id>/result.json
     <output_dir>/<task_id>/trajectory/0000.png, 0001.png, ...
 
-Only factual browser actions are recorded in `action_history` (per the upstream
-"include only factual actions, not agent outputs" rule); the agent's final answer is
-stored separately in `agent_final_answer` and is not shown to WebJudge.
+Browser actions are recorded in `action_history`. The terminal step is
+`TASK_COMPLETE -> ANSWER: <final answer>`, so WebJudge sees the agent's final answer as
+the last action. The answer is also stored separately in `agent_final_answer`.
 """
 
 from __future__ import annotations

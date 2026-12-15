@@ -139,7 +139,11 @@ class OnlineMind2WebAdapter:
             if not self.overwrite:
                 return task_dir
             shutil.rmtree(task_dir)
-        shutil.copytree(TEMPLATE_DIR, task_dir)
+        shutil.copytree(
+            TEMPLATE_DIR,
+            task_dir,
+            ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"),
+        )
 
         task_meta = {
             "task_id": task["task_id"],

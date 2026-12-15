@@ -90,7 +90,7 @@ During a run:
 
 ## Run Evaluation / Harness
 
-All commands are run from the root of the adapters repo. The agent and the judge both need `OPENAI_API_KEY`. `OPENAI_BASE_URL` is also passed through to the agent.
+All commands are run from the root of the adapters repo. The agent and the judge both need `OPENAI_API_KEY`. `OPENAI_BASE_URL`, if set, is passed through to both the agent and the verifier.
 
 Two flags appear in every command:
 - `PYTHONPATH` must point at the adapter's `src/` directory so Harbor can import the custom agent.
@@ -164,7 +164,7 @@ Flags:
 
 Parity ran on the 100-task parity split, with 3 runs per side. Full details are in `parity_experiment.json`.
 
-Links: [original benchmark](https://github.com/OSU-NLP-Group/Online-Mind2Web) · [parity fork](https://github.com/adityalahiri/Online-Mind2Web/tree/54d4d9b879513ec7cdfa1448144dde097d2d0d24) · [adapter PR](https://github.com/harbor-index/adapters/pull/47) · [parity artifacts (HF)](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/315) · [dataset PR](https://github.com/harbor-framework/harbor-datasets/pull/370)
+Links: [original benchmark](https://github.com/OSU-NLP-Group/Online-Mind2Web) · [parity fork](https://github.com/adityalahiri/Online-Mind2Web/tree/9855556ab5bbe4b045d89a17926c974bdf9a8483) · [adapter PR](https://github.com/harbor-index/adapters/pull/47) · [parity artifacts (HF)](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/315) · [dataset PR](https://github.com/harbor-framework/harbor-datasets/pull/370)
 
 | Agent | Model | Metric | Number of Runs | Dataset Size | Original Benchmark Performance | Harbor Adapter Performance |
 |-------|-------|--------|------------------|--------------|------------------------------|----------------------------|
@@ -182,10 +182,11 @@ Links: [original benchmark](https://github.com/OSU-NLP-Group/Online-Mind2Web) ·
 - **Original side:** Browser Use runs on the host with Google Chrome; scoring uses upstream's unmodified `src/run.py` (WebJudge Online-Mind2Web mode, threshold 3).
 - **Both sides:** a task with no trajectory, for example after a timeout, counts as a failure.
 
-**Reproduce the original side.** Use the fork https://github.com/adityalahiri/Online-Mind2Web, branch `harbor-parity`, built on upstream commit `1a8db93`:
+**Reproduce the original side.** Use the fork https://github.com/adityalahiri/Online-Mind2Web, branch `harbor-parity` at commit `9855556`, built on upstream commit `1a8db93`:
 
 ```bash
-git clone -b harbor-parity https://github.com/adityalahiri/Online-Mind2Web && cd Online-Mind2Web
+git clone https://github.com/adityalahiri/Online-Mind2Web && cd Online-Mind2Web
+git checkout 9855556ab5bbe4b045d89a17926c974bdf9a8483  # harbor-parity; same code as the parity commit 54d4d9b plus a README note
 export OPENAI_API_KEY=...
 # 1. run the agent on the parity split
 uv run --python 3.12 --with browser-use==0.13.14 --with huggingface_hub \

@@ -226,6 +226,10 @@ PYTHONPATH=src/online-mind2web/src uv run --project src/online-mind2web --extra 
 - **Internet access.** The container needs outbound internet access for the websites and the OpenAI API.
 - **Resources.** Each task uses 2 CPUs and 8 GB of memory (a few pages, e.g. large sitemaps, exhausted 4 GB), with a 40-minute agent timeout and a 15-minute verifier timeout. The first image build downloads Chromium and fonts, about 1 GB.
 - **Cost.** With gpt-6-luna at `reasoning_effort=low`, the agent cost about $0.005–0.04 per task in our sanity runs, plus the judge's calls.
+- **Judge cost scales with the submission.** As upstream, WebJudge makes one high-detail vision call per screenshot, plus a few more, so a trajectory with N steps costs about N + 2 judge calls. The submission comes from the agent, so an agent that takes many steps raises the judge bill. The Browser Use runner caps this at `max_steps` (default 50); the verifier itself has no cap, to stay faithful to upstream.
+- **Screenshots the upstream encoder can't handle.** Upstream's `encode_image` saves every screenshot as JPEG. Two kinds of valid screenshot would crash it: modes other than RGB, RGBA and L (for example palette PNGs), and a side longer than 65,500 px (for example a full-page screenshot of a very long page). The verifier converts the first to RGB and shrinks the second to fit, keeping the aspect ratio, before judging. Upstream would crash on these instead.
+- **Verifier outcomes.** Missing, malformed, corrupt or decompression-bomb submissions score 0. Only a judge or API failure leaves no reward, so Harbor records it as a verifier error instead of a silent 0. Regression tests for these cases (no model calls) run with:
+  `uv run --no-project --python 3.12 --with pytest --with pillow==11.1.0 --with openai==1.68.2 --with backoff==2.2.1 pytest src/online-mind2web/tests`
 
 ## Installation / Prerequisites
 
